@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECURITY CONSOLE</title>
+<style>
+:root{--g:#21f58b;--r:#ff304f;--bg:#050807}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#10251b 0,#050807 55%);color:#d9ffe9;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:20px;overflow-x:hidden}.grid{position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#1cff8a22 1px,transparent 1px),linear-gradient(90deg,#1cff8a22 1px,transparent 1px);background-size:34px 34px}.panel{position:relative;width:min(720px,100%);border:1px solid #20e98466;background:#07110df2;box-shadow:0 0 45px #00ff7930,inset 0 0 35px #00ff7910;border-radius:14px;padding:clamp(20px,5vw,38px)}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #1cff8a44;padding-bottom:15px;color:#8abda1;font-size:11px;letter-spacing:1.5px}.dot{color:var(--r)}h1{font-size:clamp(25px,6vw,42px);letter-spacing:2px;color:var(--g);text-shadow:0 0 18px #21f58b66;margin:28px 0 8px}.sub{color:#92bca4;font-size:13px;line-height:1.7}.terminal{background:#020604;border:1px solid #1cff8a33;border-radius:8px;padding:18px;margin:24px 0;min-height:190px;color:#6dffad;font-size:13px;line-height:1.9}.line:before{content:'>';color:var(--r);margin-right:10px}.bar{height:7px;background:#14251b;border-radius:9px;overflow:hidden;margin-top:16px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--g),#c7ff45);box-shadow:0 0 15px var(--g);transition:width .5s}.status{color:var(--r);font-weight:bold;letter-spacing:2px;min-height:20px}.foot{font-size:10px;color:#6b8a78;text-align:center;letter-spacing:1px}.reveal{display:none;text-align:center;padding:28px 5px}.reveal h2{font-size:clamp(35px,9vw,66px);line-height:1.05;color:var(--r);text-shadow:0 0 24px #ff304f88;margin:20px 0;animation:flicker 1.2s infinite alternate}.reveal h3{font-size:clamp(18px,4vw,27px);color:var(--g);letter-spacing:2px;margin:12px 0 26px;text-shadow:0 0 15px #21f58b66}.reveal .emoji{font-size:54px}@keyframes flicker{from{opacity:.82;text-shadow:0 0 10px #ff304f}to{opacity:1;text-shadow:3px 0 #21f58b,-3px 0 #ff304f,0 0 28px #ff304f}}button{background:#10271b;border:1px solid var(--g);color:var(--g);padding:12px 18px;border-radius:6px;font:inherit;cursor:pointer}button:hover{background:#163b27}.small{font-size:10px;color:#7e9b89;line-height:1.6;margin-top:22px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="grid"></div><main class="panel">
+<div class="top"><span>NETWORK OPERATIONS // CONSOLE 04</span><span><b class="dot">●</b> SECURE SESSION</span></div>
+<section id="scan"><h1>SECURITY MONITOR</h1><div class="sub">Initializing network diagnostics interface...</div>
+<div class="terminal" aria-live="polite"><div class="line" id="l1">Loading security modules...</div><div class="line" id="l2">Establishing local diagnostic session...</div><div class="line" id="l3">Analyzing system status...</div><div class="line" id="l4">Preparing report...</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div class="status" id="status">INITIALIZING SYSTEM</div><p class="foot">SYSTEM STATUS: ACTIVE</p><p id="warning" style="display:none;text-align:center;color:#ff304f;font-weight:bold;letter-spacing:1.5px;text-shadow:0 0 12px #ff304f88;margin:18px 0 0">YOUR IP IS IN OUR HANDS</p>
+</section>
+<section class="reveal" id="reveal"><div class="emoji">😂</div><h2>YOU'VE GOT<br>PRANKED!</h2><h3>BY YOUR TWIN ADAM</h3><button onclick="location.reload()">REPLAY</button><p class="small">Just a visual joke — no IP address, GPS location, or personal data was accessed.</p></section>
+</main>
+<script>
+const KEY='security_console_refresh_reveal_v2';
+const scan=document.getElementById('scan'),reveal=document.getElementById('reveal');
+if(localStorage.getItem(KEY)==='ready'){
+  scan.style.display='none'; reveal.style.display='block';
+}else{
+  let p=0;const fill=document.getElementById('fill'),status=document.getElementById('status');
+  const steps=['Loading encryption display...','Running local interface checks...','Reviewing diagnostic modules...','Analysis complete. Refresh to view report.'];
+  const timer=setInterval(()=>{p+=20;fill.style.width=p+'%';status.textContent=steps[Math.min(Math.floor(p/20)-1,steps.length-1)];if(p>=100){clearInterval(timer);document.getElementById('warning').style.display='block';status.textContent='NETWORK ANALYSIS COMPLETE';localStorage.setItem(KEY,'ready');}},650);
+}
+</script></body></html>
